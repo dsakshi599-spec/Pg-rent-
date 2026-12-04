@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PG Rent Manager</title><link rel="stylesheet" href="style.css"></head><body>
+<section id="auth" hidden><form data-form="login" class="card"><h1>PG Rent Manager</h1><p class="mut">Rooms, beds, rent and deposits in one place.</p>
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<label>Password (min 8)<input type="password" name="password" minlength="8" required autocomplete="current-password"></label>
+<div class="row"><button>Log in</button><button type="button" class="ghost" data-act="signup">Create owner account</button></div></form></section>
+<div id="app" hidden><aside><b class="logo">PG Rent Manager</b><nav id="nav"></nav><button class="ghost" data-act="logout">Log out</button></aside>
+<main id="v"></main></div><dialog id="co"></dialog><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="app.js"></script></body></html>
