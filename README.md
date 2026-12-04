@@ -1,5 +1,5 @@
 # PG Rent Manager (flat zip: upload all files to the repo root)
-1. Create a NEW Supabase project. SQL Editor > paste schema.sql > Run.
+1. SQL Editor > paste the WHOLE schema.sql > Run. It is re-runnable and uses pg_ prefixed names, so it won't clash with your other site. Must finish with no red error.
 2. Auth > Providers: Email on. (Turn off "Confirm email" while testing.) Add your Vercel URL under Auth > URL Configuration.
 3. config.js is already filled with your project URL and publishable key.
 4. Push to GitHub, import in Vercel (Framework: Other, no build command).
