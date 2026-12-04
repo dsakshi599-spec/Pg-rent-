@@ -101,4 +101,11 @@ declare pend numeric; begin
  if new.amount>pend then raise exception 'Payment exceeds pending amount (%)',pend; end if; return new; end $$;
 create trigger pay_guard before insert on pg_payments for each row execute function pg_chk_pay();
 
+-- Explicit grants (new Supabase projects do not auto-grant). RLS still limits every row to its owner.
+grant usage on schema public to authenticated;
+grant select,insert,update,delete on pg_rooms,pg_beds,pg_tenants,pg_bookings,pg_deposits to authenticated;
+grant select,insert on pg_invoices,pg_payments to authenticated;
+grant select on pg_beds_v,pg_invoices_v to authenticated;
+grant execute on function pg_add_room(text,int,int,numeric),pg_check_in(text,text,text,uuid,date,numeric,numeric),pg_check_out(uuid,date,numeric),pg_generate_invoices(date) to authenticated;
+
 notify pgrst, 'reload schema';
